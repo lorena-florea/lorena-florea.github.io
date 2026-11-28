@@ -45,7 +45,7 @@ a{color:#F06EA9;text-decoration:none}a:hover{color:#D7FF3A}
 <section style="max-width: 1680px; margin: 0 auto; padding: 8px 40px 32px">
 <div role="group" aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 10px">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="8">
-<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}} <span style="opacity: .6">{{f.count}}</span></button>
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}<span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(128,128,128,.22); font-size: 13px">{{f.count}}</span></button>
 </sc-for>
 </div>
 </section>
