@@ -19,7 +19,8 @@ a{color:#F06EA9;text-decoration:none}a:hover{color:#D7FF3A}
 .lspin img{transition:transform .4s ease}.lspin:hover img{animation:lspin 6s linear infinite}@keyframes lspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.lspin:hover img{animation:none}}
 .btn{transition:transform .2s ease}.btn:hover{transform:scale(1.04)}
 .pol{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.pol:hover{transform:rotate(0) scale(1.05) !important;z-index:2}
-.stamp{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.stamp:hover{transform:rotate(0deg) scale(1.18) !important}@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.stamp{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.stamp:hover{transform:rotate(0deg) scale(1.18) !important}.pswap img{rotate:none !important;scale:none !important}.pswap .pb{opacity:0;transition:opacity .35s ease}.pswap:hover .pb,.pswap:active .pb{opacity:1}.pswap{transition:rotate .35s ease}@media (hover:hover){.pswap:hover{rotate:-4deg}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
 .navp{transition:rotate .2s ease,translate .2s ease}
 .navp:hover{rotate:-3deg;translate:0 -2px}
 .btn{transition:transform .2s ease,box-shadow .2s ease}
@@ -67,7 +68,7 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
 <p style="margin: 20px 0 0; font-size: 18px; color: #CFC8BF">Born in Romania <span aria-hidden="true" style="color: #F06EA9">→</span> raised in Canada. Fluent in English and Romanian.</p>
 </div>
 <div class="aport" style="flex: 2 1 360px; position: relative">
-<img src="4b2764b5-image-ad00ea.jpg" alt="Portrait of Lorena Florea" style="display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 40px; border: 6px solid #F06EA9; box-sizing: border-box; transform: rotate(3deg)">
+<div class="pswap" style="position: relative; width: 100%; max-width: 520px; transform: rotate(3deg)"><img class="pa" src="syd-look-01e078.jpg" alt="Lorena by the harbour in Sydney, Australia, looking out over the water" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 40px; border: 6px solid #F06EA9; box-sizing: border-box"><img class="pb" src="syd-smile-043f44.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 40px; border: 6px solid #F06EA9; box-sizing: border-box"></div>
 <div style="position: absolute; right: -12px; bottom: -24px; padding: 16px 22px; border-radius: 999px; background: #D7FF3A; color: #0E0E0E; transform: rotate(-6deg); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">5+ years in industry</div>
 </div>
 </section>
