@@ -226,7 +226,7 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
 
   var D,dx,T,tx,M,mx,A,ax,B,bx,S=1,W=0,H=0,on=false,last=null,dirty=null,raf=0;
   function mk(){var c=document.createElement('canvas');return [c,c.getContext('2d')];}
-  function docSize(){var d=document.documentElement,b=document.body;W=Math.max(d.clientWidth,b.scrollWidth);H=Math.max(d.scrollHeight,b.scrollHeight);}
+  function docSize(){var d=document.documentElement;if(D)D.style.display='none';W=d.clientWidth;H=Math.max(d.scrollHeight,Math.ceil(document.body.getBoundingClientRect().bottom+scrollY));if(D&&on)D.style.display='block';}
   function snowTexture(){
     var w=T.width,h=T.height;
     tx.globalCompositeOperation='source-over';tx.clearRect(0,0,w,h);
@@ -246,7 +246,7 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
   function build(){
     docSize();S=Math.min(1,Math.sqrt(3600000/(W*H)));
     var w=Math.round(W*S),h=Math.round(H*S);
-    if(!D){var p=mk();D=p[0];dx=p[1];D.className='sg-cv';D.setAttribute('aria-hidden','true');document.body.appendChild(D);
+    if(!D){var p=mk();D=p[0];dx=p[1];D.className='sg-cv';D.setAttribute('aria-hidden','true');document.documentElement.appendChild(D);
       p=mk();T=p[0];tx=p[1];p=mk();M=p[0];mx=p[1];p=mk();A=p[0];ax=p[1];p=mk();B=p[0];bx=p[1];}
     [D,T,M,A,B].forEach(function(c){c.width=w;c.height=h;});
     D.style.width=W+'px';D.style.height=H+'px';
@@ -258,14 +258,14 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
     var o=Math.max(2,Math.round(5*S));
     dx.save();dx.globalCompositeOperation='source-over';dx.globalAlpha=1;dx.clearRect(x,y,w,h);dx.drawImage(T,x,y,w,h,x,y,w,h);
     // groove floor: snow thins so the page shows through a little, plus a cool shadow tint
-    dx.globalCompositeOperation='destination-out';dx.globalAlpha=.16;dx.drawImage(M,x,y,w,h,x,y,w,h);
+    dx.globalCompositeOperation='destination-out';dx.globalAlpha=1;dx.drawImage(M,x,y,w,h,x,y,w,h);
     ax.globalCompositeOperation='source-over';ax.clearRect(x,y,w,h);ax.drawImage(M,x,y,w,h,x,y,w,h);ax.globalCompositeOperation='source-in';ax.fillStyle='#6A7FA3';ax.fillRect(x,y,w,h);
-    dx.globalCompositeOperation='source-over';dx.globalAlpha=.14;dx.drawImage(A,x,y,w,h,x,y,w,h);
+    dx.globalCompositeOperation='source-over';dx.globalAlpha=.04;dx.drawImage(A,x,y,w,h,x,y,w,h);
     // inner shadow (top-left rim of the dent)
     ax.globalCompositeOperation='source-over';ax.clearRect(x,y,w,h);ax.drawImage(M,x,y,w,h,x,y,w,h);
     ax.globalCompositeOperation='destination-out';ax.drawImage(M,x-o,y-o,w+2*o,h+2*o,x,y,w+2*o,h+2*o);
     ax.globalCompositeOperation='source-in';ax.fillStyle='#4F6286';ax.fillRect(x,y,w,h);
-    dx.globalCompositeOperation='source-over';dx.globalAlpha=.55;dx.drawImage(A,x,y,w,h,x,y,w,h);
+    dx.globalCompositeOperation='source-over';dx.globalAlpha=.45;dx.drawImage(A,x,y,w,h,x,y,w,h);
     // highlight (bottom-right inner rim)
     bx.globalCompositeOperation='source-over';bx.clearRect(x,y,w,h);bx.drawImage(M,x,y,w,h,x,y,w,h);
     bx.globalCompositeOperation='destination-out';bx.drawImage(M,x-o,y-o,w+2*o,h+2*o,x-2*o,y-2*o,w+2*o,h+2*o);
@@ -279,7 +279,7 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
     dx.restore();
   }
   function stamp(x,y,R){
-    var g=mx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(.55,'rgba(0,0,0,.35)');g.addColorStop(1,'rgba(0,0,0,0)');
+    var g=mx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.6,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');
     mx.fillStyle=g;mx.beginPath();mx.arc(x,y,R,0,6.283);mx.fill();
   }
   function brush(px,py){
