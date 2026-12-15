@@ -227,21 +227,31 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
   var D,dx,T,tx,M,mx,A,ax,B,bx,S=1,W=0,H=0,on=false,last=null,dirty=null,raf=0;
   function mk(){var c=document.createElement('canvas');return [c,c.getContext('2d')];}
   function docSize(){var d=document.documentElement;if(D)D.style.display='none';W=d.clientWidth;H=Math.max(d.scrollHeight,Math.ceil(document.body.getBoundingClientRect().bottom+scrollY));if(D&&on)D.style.display='block';}
+  var TILE=null;
+  function makeTile(){
+    var N=256,c=document.createElement('canvas');c.width=c.height=N;var g=c.getContext('2d'),im=g.createImageData(N,N),d=im.data;
+    function grid(n){var a=new Float32Array(n*n);for(var i=0;i<a.length;i++)a[i]=Math.random();return a;}
+    function vn(a,n,x,y){x=x*n/N;y=y*n/N;var x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);
+      var i00=a[((y0%n+n)%n)*n+((x0%n+n)%n)],i10=a[((y0%n+n)%n)*n+(((x0+1)%n+n)%n)],i01=a[(((y0+1)%n+n)%n)*n+((x0%n+n)%n)],i11=a[(((y0+1)%n+n)%n)*n+(((x0+1)%n+n)%n)];
+      return (i00*(1-fx)+i10*fx)*(1-fy)+(i01*(1-fx)+i11*fx)*fy;}
+    var o=[[grid(8),8,.35],[grid(32),32,.25],[grid(96),96,.22],[grid(256),256,.18]],h=new Float32Array(N*N);
+    for(var y=0;y<N;y++)for(var x=0;x<N;x++){var v=0;for(var k=0;k<o.length;k++)v+=vn(o[k][0],o[k][1],x,y)*o[k][2];h[y*N+x]=v;}
+    var L=[-.55,-.65,.52],ln=Math.hypot(L[0],L[1],L[2]);L=[L[0]/ln,L[1]/ln,L[2]/ln];
+    for(y=0;y<N;y++)for(x=0;x<N;x++){
+      var hx=h[y*N+((x+1)%N)]-h[y*N+((x-1+N)%N)],hy=h[((y+1)%N)*N+x]-h[((y-1+N)%N)*N+x];
+      var nx=-hx*6,ny=-hy*6,nz=1,nl=Math.hypot(nx,ny,nz);var sh=(nx*L[0]+ny*L[1]+nz*L[2])/nl;
+      var b=214+sh*48+(Math.random()-.5)*14;var sp=Math.random()<.004?30:0;
+      var idx=(y*N+x)*4;d[idx]=Math.min(255,b-6+sp);d[idx+1]=Math.min(255,b-2+sp);d[idx+2]=Math.min(255,b+6+sp);d[idx+3]=255;}
+    g.putImageData(im,0,0);return c;
+  }
   function snowTexture(){
-    var w=T.width,h=T.height;
-    tx.globalCompositeOperation='source-over';tx.clearRect(0,0,w,h);
-    tx.fillStyle='rgba(243,245,249,0.97)';tx.fillRect(0,0,w,h);
-    // soft drifts
-    var n=Math.round(w*h/9000);
-    for(var i=0;i<n;i++){var x=Math.random()*w,y=Math.random()*h,r=(20+Math.random()*70)*S*2;
-      var g=tx.createRadialGradient(x,y,0,x,y,r);var c=Math.random()<.5?'200,212,228':'255,255,255';
-      g.addColorStop(0,'rgba('+c+','+(Math.random()*.18)+')');g.addColorStop(1,'rgba('+c+',0)');tx.fillStyle=g;tx.fillRect(x-r,y-r,2*r,2*r);}
-    // grain + sparkles
-    n=Math.round(w*h/55);
-    for(i=0;i<n;i++){var a=Math.random(),x2=Math.random()*w,y2=Math.random()*h,s=Math.random()*1.5+.5;
-      tx.fillStyle=a<.7?'rgba(255,255,255,'+(.5+Math.random()*.5)+')':'rgba(170,185,205,'+(Math.random()*.28)+')';tx.fillRect(x2,y2,s,s);}
-    n=Math.round(w*h/4000);
-    for(i=0;i<n;i++){var x3=Math.random()*w,y3=Math.random()*h;tx.fillStyle='rgba(255,255,255,.95)';tx.fillRect(x3,y3,1.6,1.6);tx.fillStyle='rgba(160,190,230,.35)';tx.fillRect(x3+1.6,y3+1.6,1,1);}
+    var w=T.width,h=T.height;if(!TILE)TILE=makeTile();
+    tx.globalCompositeOperation='source-over';tx.globalAlpha=1;tx.clearRect(0,0,w,h);
+    tx.save();tx.scale(Math.max(S,.6),Math.max(S,.6));tx.fillStyle=tx.createPattern(TILE,'repeat');tx.fillRect(0,0,w/Math.max(S,.6),h/Math.max(S,.6));tx.restore();
+    // large soft drifts (light and shade)
+    var n=Math.round(w*h/26000);
+    for(var i=0;i<n;i++){var x=Math.random()*w,y=Math.random()*h,r=(80+Math.random()*180)*S;var lit=Math.random()<.5;
+      var g=tx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,lit?'rgba(255,255,255,.22)':'rgba(150,165,190,.10)');g.addColorStop(1,'rgba(255,255,255,0)');tx.fillStyle=g;tx.fillRect(x-r,y-r,2*r,2*r);}
   }
   function build(){
     docSize();S=Math.min(1,Math.sqrt(3600000/(W*H)));
@@ -255,7 +265,7 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
   function fresh(){if(!D)return;snowTexture();mx.clearRect(0,0,M.width,M.height);compose(0,0,D.width,D.height);}
   function compose(x,y,w,h){
     x=Math.max(0,Math.floor(x));y=Math.max(0,Math.floor(y));w=Math.min(D.width-x,Math.ceil(w));h=Math.min(D.height-y,Math.ceil(h));if(w<=0||h<=0)return;
-    var o=Math.max(2,Math.round(5*S));
+    var o=Math.max(3,Math.round(7*S));
     dx.save();dx.globalCompositeOperation='source-over';dx.globalAlpha=1;dx.clearRect(x,y,w,h);dx.drawImage(T,x,y,w,h,x,y,w,h);
     // groove floor: snow thins so the page shows through a little, plus a cool shadow tint
     dx.globalCompositeOperation='destination-out';dx.globalAlpha=1;dx.drawImage(M,x,y,w,h,x,y,w,h);
@@ -265,7 +275,7 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
     ax.globalCompositeOperation='source-over';ax.clearRect(x,y,w,h);ax.drawImage(M,x,y,w,h,x,y,w,h);
     ax.globalCompositeOperation='destination-out';ax.drawImage(M,x-o,y-o,w+2*o,h+2*o,x,y,w+2*o,h+2*o);
     ax.globalCompositeOperation='source-in';ax.fillStyle='#4F6286';ax.fillRect(x,y,w,h);
-    dx.globalCompositeOperation='source-over';dx.globalAlpha=.45;dx.drawImage(A,x,y,w,h,x,y,w,h);
+    dx.globalCompositeOperation='source-over';dx.globalAlpha=.6;dx.drawImage(A,x,y,w,h,x,y,w,h);
     // highlight (bottom-right inner rim)
     bx.globalCompositeOperation='source-over';bx.clearRect(x,y,w,h);bx.drawImage(M,x,y,w,h,x,y,w,h);
     bx.globalCompositeOperation='destination-out';bx.drawImage(M,x-o,y-o,w+2*o,h+2*o,x-2*o,y-2*o,w+2*o,h+2*o);
@@ -281,6 +291,7 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
   function stamp(x,y,R){
     var g=mx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.6,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');
     mx.fillStyle=g;mx.beginPath();mx.arc(x,y,R,0,6.283);mx.fill();
+    mx.globalCompositeOperation='destination-out';mx.fillStyle='rgba(0,0,0,.9)';for(var k=0;k<(Math.random()<.35?1:0);k++){var t=Math.random()*6.283,d=R*(.86+Math.random()*.12),r=(1+Math.random()*2)*S;mx.beginPath();mx.arc(x+Math.cos(t)*d,y+Math.sin(t)*d,r,0,6.283);mx.fill();}mx.globalCompositeOperation='source-over';
   }
   function brush(px,py){
     if(!on)return;
