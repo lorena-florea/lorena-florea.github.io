@@ -208,7 +208,7 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
   var css=''+
   '.sg-btn{position:fixed;right:20px;bottom:20px;z-index:902;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:2px solid #FFF6EC;background:#0E0E0E;color:#FFF6EC;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:transform .2s}'+
   '.sg-btn:hover{transform:translateY(-2px) rotate(-2deg)}.sg-btn:focus-visible{outline:3px solid #D7FF3A;outline-offset:3px}'+
-  '.sg-btn.on{background:#fff;color:#0E0E0E;border-color:#C9D2DE}'+
+  '.sg-btn.on{background:#fff;color:#0E0E0E;border-color:#D6D4CE}'+
   '.sg-cv{position:absolute;left:0;top:0;z-index:800;pointer-events:none;display:block}'+
   '.sg-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:901;display:none;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(120,135,160,.25);color:#5B6474;font:500 13px Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(40,60,90,.12)}'+
   '.sg-bar.on{display:flex}.sg-bar b{color:#2B3240;font-weight:600}'+
@@ -234,14 +234,14 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
     function vn(a,n,x,y){x=x*n/N;y=y*n/N;var x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);
       var i00=a[((y0%n+n)%n)*n+((x0%n+n)%n)],i10=a[((y0%n+n)%n)*n+(((x0+1)%n+n)%n)],i01=a[(((y0+1)%n+n)%n)*n+((x0%n+n)%n)],i11=a[(((y0+1)%n+n)%n)*n+(((x0+1)%n+n)%n)];
       return (i00*(1-fx)+i10*fx)*(1-fy)+(i01*(1-fx)+i11*fx)*fy;}
-    var o=[[grid(8),8,.35],[grid(32),32,.25],[grid(96),96,.22],[grid(256),256,.18]],h=new Float32Array(N*N);
+    var o=[[grid(16),16,.12],[grid(64),64,.22],[grid(128),128,.3],[grid(256),256,.36]],h=new Float32Array(N*N);
     for(var y=0;y<N;y++)for(var x=0;x<N;x++){var v=0;for(var k=0;k<o.length;k++)v+=vn(o[k][0],o[k][1],x,y)*o[k][2];h[y*N+x]=v;}
     var L=[-.55,-.65,.52],ln=Math.hypot(L[0],L[1],L[2]);L=[L[0]/ln,L[1]/ln,L[2]/ln];
     for(y=0;y<N;y++)for(x=0;x<N;x++){
       var hx=h[y*N+((x+1)%N)]-h[y*N+((x-1+N)%N)],hy=h[((y+1)%N)*N+x]-h[((y-1+N)%N)*N+x];
-      var nx=-hx*6,ny=-hy*6,nz=1,nl=Math.hypot(nx,ny,nz);var sh=(nx*L[0]+ny*L[1]+nz*L[2])/nl;
-      var b=214+sh*48+(Math.random()-.5)*14;var sp=Math.random()<.004?30:0;
-      var idx=(y*N+x)*4;d[idx]=Math.min(255,b-6+sp);d[idx+1]=Math.min(255,b-2+sp);d[idx+2]=Math.min(255,b+6+sp);d[idx+3]=255;}
+      var nx=-hx*4,ny=-hy*4,nz=1,nl=Math.hypot(nx,ny,nz);var sh=(nx*L[0]+ny*L[1]+nz*L[2])/nl;
+      var b=232+sh*20+(Math.random()-.5)*10;var sp=Math.random()<.006?22:0;
+      var idx=(y*N+x)*4;d[idx]=Math.min(255,b+sp);d[idx+1]=Math.min(255,b+sp);d[idx+2]=Math.min(255,b-3+sp);d[idx+3]=255;}
     g.putImageData(im,0,0);return c;
   }
   function snowTexture(){
@@ -251,7 +251,7 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
     // large soft drifts (light and shade)
     var n=Math.round(w*h/26000);
     for(var i=0;i<n;i++){var x=Math.random()*w,y=Math.random()*h,r=(80+Math.random()*180)*S;var lit=Math.random()<.5;
-      var g=tx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,lit?'rgba(255,255,255,.22)':'rgba(150,165,190,.10)');g.addColorStop(1,'rgba(255,255,255,0)');tx.fillStyle=g;tx.fillRect(x-r,y-r,2*r,2*r);}
+      var g=tx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,lit?'rgba(255,255,255,.28)':'rgba(170,168,160,.07)');g.addColorStop(1,'rgba(255,255,255,0)');tx.fillStyle=g;tx.fillRect(x-r,y-r,2*r,2*r);}
   }
   function build(){
     docSize();S=Math.min(1,Math.sqrt(3600000/(W*H)));
@@ -269,12 +269,12 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
     dx.save();dx.globalCompositeOperation='source-over';dx.globalAlpha=1;dx.clearRect(x,y,w,h);dx.drawImage(T,x,y,w,h,x,y,w,h);
     // groove floor: snow thins so the page shows through a little, plus a cool shadow tint
     dx.globalCompositeOperation='destination-out';dx.globalAlpha=1;dx.drawImage(M,x,y,w,h,x,y,w,h);
-    ax.globalCompositeOperation='source-over';ax.clearRect(x,y,w,h);ax.drawImage(M,x,y,w,h,x,y,w,h);ax.globalCompositeOperation='source-in';ax.fillStyle='#6A7FA3';ax.fillRect(x,y,w,h);
+    ax.globalCompositeOperation='source-over';ax.clearRect(x,y,w,h);ax.drawImage(M,x,y,w,h,x,y,w,h);ax.globalCompositeOperation='source-in';ax.fillStyle='#8A877F';ax.fillRect(x,y,w,h);
     dx.globalCompositeOperation='source-over';dx.globalAlpha=.04;dx.drawImage(A,x,y,w,h,x,y,w,h);
     // inner shadow (top-left rim of the dent)
     ax.globalCompositeOperation='source-over';ax.clearRect(x,y,w,h);ax.drawImage(M,x,y,w,h,x,y,w,h);
     ax.globalCompositeOperation='destination-out';ax.drawImage(M,x-o,y-o,w+2*o,h+2*o,x,y,w+2*o,h+2*o);
-    ax.globalCompositeOperation='source-in';ax.fillStyle='#4F6286';ax.fillRect(x,y,w,h);
+    ax.globalCompositeOperation='source-in';ax.fillStyle='#7D7A72';ax.fillRect(x,y,w,h);
     dx.globalCompositeOperation='source-over';dx.globalAlpha=.6;dx.drawImage(A,x,y,w,h,x,y,w,h);
     // highlight (bottom-right inner rim)
     bx.globalCompositeOperation='source-over';bx.clearRect(x,y,w,h);bx.drawImage(M,x,y,w,h,x,y,w,h);
@@ -291,7 +291,7 @@ section img[style*="border-radius"]:not([style*="position: absolute"]):not([styl
   function stamp(x,y,R){
     var g=mx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.6,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');
     mx.fillStyle=g;mx.beginPath();mx.arc(x,y,R,0,6.283);mx.fill();
-    mx.globalCompositeOperation='destination-out';mx.fillStyle='rgba(0,0,0,.9)';for(var k=0;k<(Math.random()<.35?1:0);k++){var t=Math.random()*6.283,d=R*(.86+Math.random()*.12),r=(1+Math.random()*2)*S;mx.beginPath();mx.arc(x+Math.cos(t)*d,y+Math.sin(t)*d,r,0,6.283);mx.fill();}mx.globalCompositeOperation='source-over';
+    mx.fillStyle='rgba(0,0,0,.55)';for(var k=0;k<26;k++){var t=Math.random()*6.283,d=R*(.78+Math.random()*.5),r=(.5+Math.random()*1.1)*Math.max(S,.7);mx.fillRect(x+Math.cos(t)*d,y+Math.sin(t)*d,r*2,r*2);}
   }
   function brush(px,py){
     if(!on)return;
